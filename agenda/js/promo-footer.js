@@ -21,7 +21,7 @@
   // wa.me link. A profile listed here gets its own number on the button; every
   // other profile falls back to WHATSAPP_NUMBER above.
   const PROFILE_NUMBERS = {
-    amalia: { display: '0756 127 565', wa: '40756127565' },
+    amalia: { display: '0728 803 509', wa: '40728803509' },
   };
 
   // Message pre-filled in WhatsApp when the visitor taps through.
