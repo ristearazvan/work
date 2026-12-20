@@ -21,7 +21,7 @@
   // wa.me link. A profile listed here gets its own number on the button; every
   // other profile falls back to WHATSAPP_NUMBER above.
   const PROFILE_NUMBERS = {
-    amalia: { display: '0728 803 509', wa: '40728803509' },
+    amalia: { display: '0756 127 565', wa: '40756127565' },
   };
 
   // Message pre-filled in WhatsApp when the visitor taps through.
@@ -49,7 +49,6 @@
   .pf-btn:hover { filter: brightness(1.08); }
   .pf-btn:active { transform: scale(0.995); }
   .pf-btn svg { flex: 0 0 auto; width: 17px; height: 17px; fill: currentColor; }
-  .pf-btn-dot { opacity: 0.55; }
   .pf-btn-num { font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: 0.3px; }
   /* Background-image pages (body.has-bg): white copy over the photo, with a
      dark shadow so it still reads against light areas of the image. Pages
@@ -100,7 +99,7 @@
   }
 
   // `profile` is the PROFILE_NUMBERS entry for this page, or null — when set,
-  // the button shows that number next to the label.
+  // the button shows just the WhatsApp icon and that number, no label.
   function buildButton(href, profile) {
     const btn = document.createElement('a');
     btn.className = 'pf-btn';
@@ -109,15 +108,13 @@
     btn.rel = 'noopener noreferrer';
 
     btn.innerHTML = ICON;
-    const label = document.createElement('span');
-    label.textContent = CTA;
-    btn.appendChild(label);
+    btn.setAttribute('aria-label', CTA + (profile ? ' ' + profile.display : ''));
 
-    if (profile) {
-      const dot = document.createElement('span');
-      dot.className = 'pf-btn-dot';
-      dot.textContent = '·';
-      btn.appendChild(dot);
+    if (!profile) {
+      const label = document.createElement('span');
+      label.textContent = CTA;
+      btn.appendChild(label);
+    } else {
       const num = document.createElement('span');
       num.className = 'pf-btn-num';
       num.textContent = profile.display;
